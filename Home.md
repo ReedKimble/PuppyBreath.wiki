@@ -11,48 +11,46 @@ Install PuppyBreath from [NuGet](https://www.nuget.org/packages/ReedKimble.Puppy
 Build the application to ensure that the ToolBox is populated with custom controls and then drag an instance of RenderCanvas from the ToolBox onto the Form1 designer instance in the editor.
 
 Use the following boilerplate code to replace the default Form1 code:
+`Imports PuppyBreath
 
-`Imports PuppyBreath`
+Public Class Form1
+    Private gameScenes As New Dictionary(Of String, GameScene)
 
-`Public Class Form1`
-    `Private gameScenes As New Dictionary(Of String, GameScene)`
+    Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        With RenderCanvas1.GetGameInput
+            .GetKeyMap("Up").AddRange({Keys.W, Keys.Up, Keys.NumPad8})
+            .GetKeyMap("Down").AddRange({Keys.S, Keys.Down, Keys.NumPad2})
+            .GetKeyMap("Left").AddRange({Keys.A, Keys.Left, Keys.NumPad4})
+            .GetKeyMap("Right").AddRange({Keys.D, Keys.Right, Keys.NumPad6})
+        End With
+        gameScenes("main") = CreateMainScene()
+        RenderCanvas1.ChangeScene(gameScenes("main"))
+        Await RenderCanvas1.BeginAsync()
+    End Sub
 
-    `Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load`
-        `With RenderCanvas1.GetGameInput`
-            `.GetKeyMap("Up").AddRange({Keys.W, Keys.Up, Keys.NumPad8})`
-            `.GetKeyMap("Down").AddRange({Keys.S, Keys.Down, Keys.NumPad2})`
-            `.GetKeyMap("Left").AddRange({Keys.A, Keys.Left, Keys.NumPad4})`
-            `.GetKeyMap("Right").AddRange({Keys.D, Keys.Right, Keys.NumPad6})`
-        `End With`
-        `gameScenes("main") = CreateMainScene()`
-        `RenderCanvas1.ChangeScene(gameScenes("main"))`
-        `Await RenderCanvas1.BeginAsync()`
-    `End Sub`
+    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        RenderCanvas1.StopRenderer()
+        If RenderCanvas1.IsRunning Then e.Cancel = True
+    End Sub
 
-    `Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing`
-        `RenderCanvas1.StopRenderer()`
-        `If RenderCanvas1.IsRunning Then e.Cancel = True`
-    `End Sub`
+    Private Sub RenderCanvas1_RenderingComplete(sender As Object, e As EventArgs) Handles RenderCanvas1.RenderingComplete
+        Close()
+    End Sub
 
-    `Private Sub RenderCanvas1_RenderingComplete(sender As Object, e As EventArgs) Handles RenderCanvas1.RenderingComplete`
-        `Close()`
-    `End Sub`
+    Private Sub Form1_Deactivate(sender As Object, e As EventArgs) Handles Me.Deactivate
+        RenderCanvas1.Pause()
+    End Sub
 
-    `Private Sub Form1_Deactivate(sender As Object, e As EventArgs) Handles Me.Deactivate`
-        `RenderCanvas1.Pause()`
-    `End Sub`
+    Private Sub Form1_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+        RenderCanvas1.Resume()
+    End Sub
 
-    `Private Sub Form1_Activated(sender As Object, e As EventArgs) Handles Me.Activated`
-        `RenderCanvas1.Resume()`
-    `End Sub`
+    Private Function CreateMainScene() As GameScene
+        Dim scene As New GameScene
 
-    `Private Function CreateMainScene() As GameScene`
-        `Dim scene As New GameScene`
-
-        `Return scene`
-    `End Function`
-`End Class`
-
+        Return scene
+    End Function
+End Class`
 And just like that you're ready to start writing your game!  Create GameObjects and Sprites and add them to the scene in the CreateMainScene method.
 
 # Adding Assets (Image & Audio Resources)
