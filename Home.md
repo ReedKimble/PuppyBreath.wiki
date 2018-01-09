@@ -1,11 +1,12 @@
 # About
 PuppyBreath is an easy to use and robust game engine framework for use in Windows Forms applications.
 
+# Walkthrough/Tutorial
+A basic walkthrough of creating a simple game can be found in the MSDN Forums:
+  [How To: Get Started with Video Game Development in Visual Basic .Net using the PuppyBreath framework](https://social.msdn.microsoft.com/Forums/en-US/2440752f-66e5-4995-93c4-e018ce43efc9/how-to-get-started-with-video-game-development-in-visual-basic-net-using-the-puppybreath?forum=vbgeneral)
+
 # Getting Started
-All you need to get started is a new Windows Forms project with three references added:
-   1. PresentationCore
-   2. WindowsBase
-   3. PuppyBreath
+Install PuppyBreath from [NuGet](https://www.nuget.org/packages/ReedKimble.PuppyBreath/)
 
 Build the application to ensure that the ToolBox is populated with custom controls and then drag an instance of RenderCanvas from the ToolBox onto the Form1 designer instance in the editor.
 
