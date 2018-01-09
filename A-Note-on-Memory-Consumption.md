@@ -1,0 +1,1 @@
+If you notice memory consumption increasing within the managed process while audio is playing, it is due to internal memory streams allocated by the MediaPlayer components used to play audio (confirmed via memory profile).  The utilization rates are a function of managed memory and should stabilize over time as the .Net Framework's memory management processes adapt to the usage.
