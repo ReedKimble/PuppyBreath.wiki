@@ -51,8 +51,7 @@ Public Class Form1
 
         Return scene
     End Function
-End Class
-`
+End Class`
 
 And just like that you're ready to start writing your game!  Create GameObjects and Sprites and add them to the scene in the CreateMainScene method.
 
