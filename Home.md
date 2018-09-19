@@ -12,7 +12,8 @@ Build the application to ensure that the ToolBox is populated with custom contro
 
 Use the following boilerplate code to replace the default Form1 code:
 
-`Imports PuppyBreath
+`
+Imports PuppyBreath
 
 Public Class Form1
     Private gameScenes As New Dictionary(Of String, GameScene)
@@ -51,7 +52,8 @@ Public Class Form1
 
         Return scene
     End Function
-End Class`
+End Class
+`
 
 And just like that you're ready to start writing your game!  Create GameObjects and Sprites and add them to the scene in the CreateMainScene method.
 
