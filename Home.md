@@ -13,8 +13,10 @@ Build the application to ensure that the ToolBox is populated with custom contro
 Use the following boilerplate code to replace the default Form1 code:
 
 `Imports PuppyBreath
+
 Public Class Form1
     Private gameScenes As New Dictionary(Of String, GameScene)
+
     Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         With RenderCanvas1.GetGameInput
             .GetKeyMap("Up").AddRange({Keys.W, Keys.Up, Keys.NumPad8})
