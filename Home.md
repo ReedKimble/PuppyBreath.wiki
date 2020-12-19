@@ -6,10 +6,14 @@ A basic walkthrough of creating a simple game can be found in the MSDN Forums:
   [How To: Get Started with Video Game Development in Visual Basic .Net using the PuppyBreath framework](https://social.msdn.microsoft.com/Forums/en-US/2440752f-66e5-4995-93c4-e018ce43efc9/how-to-get-started-with-video-game-development-in-visual-basic-net-using-the-puppybreath?forum=vbgeneral)
 
 # Getting Started
+
 Install PuppyBreath from [NuGet](https://www.nuget.org/packages/ReedKimble.PuppyBreath/)
 
 Build the application to ensure that the ToolBox is populated with custom controls and then drag an instance of RenderCanvas from the ToolBox onto the Form1 designer instance in the editor.
 
+See ReadMe.txt for current guidance as of V.0.4.0
+
+[Obsolete]
 Use the following boilerplate code to replace the default Form1 code:
 
 `Imports PuppyBreath
